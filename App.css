@@ -1,0 +1,184 @@
+:root{
+  --bg-start: #0f172a;
+  --bg-end: #071033;
+  --card-bg: rgba(255,255,255,0.04);
+  --glass: rgba(255,255,255,0.03);
+  --accent: #06b6d4; /* cyan */
+  --accent-2: #10b981; /* green */
+  --danger: #ef4444;
+  --muted: rgba(255,255,255,0.65);
+  --glass-border: rgba(255,255,255,0.06);
+  --shadow: 0 10px 30px rgba(2,6,23,0.6);
+  --radius: 14px;
+  font-family: "Inter", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+}
+
+/* Page layout */
+html,body,#root{
+  height:100%;
+  margin:0;
+  background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  color: #fff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.stopwatch-container{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+  box-sizing:border-box;
+}
+
+/* Card */
+.stopwatch-card{
+  width:100%;
+  max-width:520px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border-radius: var(--radius);
+  padding:28px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+/* Title */
+.stopwatch-title{
+  margin:0 0 18px 0;
+  font-size:1.25rem;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color: #e6f8ff;
+}
+
+/* Time display */
+.time-display{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:18px;
+  flex-wrap:wrap;
+}
+
+.time-value{
+  font-family: "SFMono-Regular", ui-monospace, Menlo, Monaco, "Roboto Mono", monospace;
+  font-size:3.2rem;
+  line-height:1;
+  letter-spacing:0.02em;
+  color: #ffffff;
+  font-weight:700;
+  text-shadow: 0 4px 18px rgba(6,12,34,0.6);
+  flex:1 1 auto;
+  min-width:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.time-format{
+  margin:0;
+  color:var(--muted);
+  font-size:0.85rem;
+  font-weight:500;
+  align-self:center;
+  opacity:0.9;
+  min-width:80px;
+  text-align:right;
+}
+
+/* Buttons */
+.button-container{
+  display:flex;
+  gap:12px;
+  margin-top:6px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  -webkit-appearance:none;
+  appearance:none;
+  border: none;
+  padding:10px 16px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  justify-content:center;
+  transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+  box-shadow: 0 6px 16px rgba(2,6,23,0.45);
+  color:white;
+  user-select:none;
+  min-width:110px;
+}
+
+/* Start/Stop states */
+.btn-start-stop.stopped{
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+}
+.btn-start-stop.running{
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+}
+
+/* Reset button */
+.btn-reset{
+  background: transparent;
+  color: #ffd6d6;
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(6px);
+}
+
+/* Hover & active */
+.btn:hover{ transform: translateY(-2px); }
+.btn:active{ transform: translateY(0); box-shadow: 0 4px 10px rgba(2,6,23,0.6); }
+.btn:focus{ outline:3px solid rgba(0,0,0,0.12); outline-offset:2px; }
+
+/* Status bar */
+.status-bar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:16px;
+  padding-top:12px;
+  border-top:1px dashed rgba(255,255,255,0.03);
+  color:var(--muted);
+  font-size:0.9rem;
+}
+
+.status-indicator{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  display:inline-block;
+  flex:0 0 12px;
+  box-shadow:0 6px 12px rgba(2,6,23,0.45), inset 0 -2px 6px rgba(255,255,255,0.02);
+}
+
+.status-indicator.active{
+  background: linear-gradient(180deg, var(--accent-2), #047857);
+  box-shadow: 0 6px 18px rgba(16,185,129,0.18);
+  animation: pulse 1.6s infinite;
+}
+.status-indicator.inactive{
+  background: rgba(255,255,255,0.06);
+}
+
+/* small screens */
+@media (max-width:420px){
+  .stopwatch-card{ padding:18px; border-radius:12px; }
+  .time-value{ font-size:2.4rem; }
+  .btn{ min-width:96px; padding:9px 12px; }
+}
+
+/* subtle pulse */
+@keyframes pulse{
+  0%{ transform: scale(1); opacity:1; }
+  50%{ transform: scale(1.18); opacity:0.85; }
+  100%{ transform: scale(1); opacity:1; }
+}
